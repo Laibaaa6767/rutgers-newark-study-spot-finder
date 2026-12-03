@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rutgers–Newark Study Spot Finder</title>
+<meta name="description" content="Find a study spot at Rutgers–Newark in under 30 seconds. Filter by noise, outlets, food, and group space.">
+<meta property="og:title" content="Rutgers–Newark Study Spot Finder">
+<meta property="og:description" content="Libraries, cafes, and parks near campus, matched to how you study.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f7;--surface:#fff;--ink:#16212b;--mute:#566574;--line:#d3dce3;--accent:#0d6e6e;--on-accent:#fff;--chip:#e4ebef;
+--q1:#2f7fd1;--q2:#2f9a7e;--q3:#c99412;--q4:#da6c26;--q5:#c8412f;--star:#e0a100;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10171d;--surface:#18222b;--ink:#e8eef2;--mute:#9db0be;--line:#2b3946;--accent:#4cc3c0;--on-accent:#06201f;--chip:#233240;--q1:#5ba3ee;--q2:#4cbf9f;--q3:#e2b13a;--q4:#f08d48;--q5:#ee6b58;--star:#f2bd2e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10171d;--surface:#18222b;--ink:#e8eef2;--mute:#9db0be;--line:#2b3946;--accent:#4cc3c0;--on-accent:#06201f;--chip:#233240;--q1:#5ba3ee;--q2:#4cbf9f;--q3:#e2b13a;--q4:#f08d48;--q5:#ee6b58;--star:#f2bd2e}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:2rem 1.1rem 3rem}
+h1{font:800 clamp(2rem,6vw,3.2rem)/1.05 "Bricolage Grotesque",Figtree,system-ui,sans-serif;margin:0 0 .6rem;letter-spacing:-.02em;max-width:14em}
+.lead{color:var(--mute);margin:0 0 1.6rem;max-width:34em}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem;display:grid;gap:1rem}
+label,.lab{font-weight:600;font-size:.95rem}
+input[type=search],input[type=text],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.55rem .7rem}
+textarea{resize:vertical;min-height:4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font:inherit;font-weight:600;font-size:.92rem;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:.4rem .9rem;cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.hint{color:var(--mute);font-size:.9rem}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:1.6rem 0 .8rem;gap:1rem;flex-wrap:wrap}
+.bar h2{font:800 1.3rem "Bricolage Grotesque",Figtree,sans-serif;margin:0}
+.list{display:grid;gap:.9rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.1rem}
+.meter{display:flex;align-items:flex-end;gap:4px;height:46px;grid-row:span 3}
+.meter i{display:block;width:9px;border-radius:3px;background:var(--line)}
+.meter i:nth-child(1){height:14px}.meter i:nth-child(2){height:22px}.meter i:nth-child(3){height:30px}.meter i:nth-child(4){height:38px}.meter i:nth-child(5){height:46px}
+.n1 i.on{background:var(--q1)}.n2 i.on{background:var(--q2)}.n3 i.on{background:var(--q3)}.n4 i.on{background:var(--q4)}.n5 i.on{background:var(--q5)}
+.card h3{margin:0;font:800 1.15rem "Bricolage Grotesque",Figtree,sans-serif}
+.place{color:var(--mute);font-size:.92rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0}
+.tag{font-size:.82rem;background:var(--chip);border-radius:6px;padding:.1rem .5rem}
+.note{margin:0;font-size:.95rem}
+.rate{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;grid-column:2}
+.stars button{background:none;border:0;font-size:1.35rem;line-height:1;cursor:pointer;color:var(--line);padding:.2rem .1rem;min-width:32px;min-height:36px}
+.stars button.on{color:var(--star)}
+.score{font-weight:600}
+.btn{font:inherit;font-weight:600;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);padding:.6rem 1.1rem;cursor:pointer;min-height:42px}
+.btn.alt{background:var(--chip);color:var(--ink)}
+details{margin-top:2rem}
+summary{cursor:pointer;font:800 1.2rem "Bricolage Grotesque",Figtree,sans-serif;padding:.4rem 0}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:1.4rem;color:var(--mute)}
+.foot{margin-top:2.5rem;color:var(--mute);font-size:.88rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{--accent:#cc0033;--on-accent:#fff;--chip:#f1e4e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#ff6b88;--on-accent:#2a0610;--chip:#2e2026}}
+:root[data-theme="dark"]{--accent:#ff6b88;--on-accent:#2a0610;--chip:#2e2026}
+.hero{background:linear-gradient(135deg,#cc0033,#7a0a2c 60%,#26335c);color:#fff;border-radius:18px;padding:1.6rem 1.3rem;margin-bottom:1.1rem}
+.hero h1{margin:0 0 .5rem}.hero .lead{color:#ffe3ea;margin:0}
+.presets{margin-bottom:1rem}
+.hot{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pic{grid-column:1/-1;margin:-1rem -1.1rem .3rem;height:110px;border-radius:14px 14px 0 0;overflow:hidden}
+.pic svg,.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.card.pick{outline:3px solid var(--accent);outline-offset:2px}
+.acts{grid-column:1/-1;display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem}
+.acts .btn{text-decoration:none;display:inline-flex;align-items:center;font-size:.9rem;padding:.4rem .85rem;min-height:38px}
+.acts .btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.more{grid-column:1/-1;margin:0}
+.more summary{font:600 .95rem Figtree,system-ui,sans-serif;padding:.25rem 0}
+.crow{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin:.3rem 0}
+.crow select{width:auto}
+#toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.on{opacity:1}
+:root{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,system-ui,sans-serif;--bg:#f5f5f7;--surface:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--chip:#e8e8ed}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--surface:#1c1c1e;--ink:#f5f5f7;--mute:#98989d;--line:#38383a;--chip:#2c2c2e}}
+:root[data-theme="dark"]{--bg:#000;--surface:#1c1c1e;--ink:#f5f5f7;--mute:#98989d;--line:#38383a;--chip:#2c2c2e}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--bg)}
+main{max-width:1100px;padding:0 1.2rem 4rem}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;justify-content:space-between;align-items:center;padding:.85rem max(1.2rem,calc((100vw - 1100px)/2));font-size:.95rem;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav b{font-weight:600}.nav span{color:var(--mute)}
+.hero{background:none;color:var(--ink);text-align:center;padding:4rem 0 1rem;margin:0;border-radius:0}
+.hero h1{font:700 clamp(2.6rem,8vw,5rem)/1.02 var(--sans);letter-spacing:-.035em;max-width:11em;margin:0 auto .9rem}
+.hero .lead{color:var(--mute);font-size:clamp(1.05rem,2.5vw,1.35rem);max-width:30em;margin:0 auto}
+.presets{justify-content:center;margin:1.8rem 0 2.2rem}
+.chip{border:0;background:var(--chip);color:var(--ink);font-weight:500}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.hot{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.btn{border-radius:980px}
+.btn.alt{background:var(--chip);color:var(--ink)}
+.panel{border:0;border-radius:22px;padding:1.5rem;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px rgba(0,0,0,.06)}
+section.panel{max-width:760px;margin:0 auto}
+input[type=search],input[type=text],select,textarea{border:0;background:var(--chip);border-radius:12px}
+.bar{margin:3rem 0 1.2rem}
+.bar h2{font:700 1.9rem/1.1 var(--sans);letter-spacing:-.02em}
+.list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.3rem}
+.card{position:relative;grid-template-columns:1fr;gap:.55rem;padding:0;border:0;border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 32px rgba(0,0,0,.06)}
+.card>:not(.pic){padding:0 1.25rem;margin:0}
+.card>:last-child{padding-bottom:1.2rem}
+.pic{height:160px;margin:0;border-radius:0}
+.rate,.acts,.more{grid-column:auto}
+.card h3{font:600 1.25rem/1.2 var(--sans);letter-spacing:-.01em}
+.card .meter{position:absolute;top:12px;right:12px;height:auto;align-items:flex-end;gap:3px;padding:7px 9px;border-radius:12px;background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card .meter i{width:5px}
+.card .meter i:nth-child(1){height:6px}.card .meter i:nth-child(2){height:10px}.card .meter i:nth-child(3){height:14px}.card .meter i:nth-child(4){height:18px}.card .meter i:nth-child(5){height:22px}
+.tag{background:var(--chip)}
+.more summary{font:500 .95rem var(--sans)}
+details#addBox{max-width:760px;margin:4rem auto 0}
+details#addBox summary{font:700 1.6rem var(--sans);letter-spacing:-.02em;text-align:center}
+.foot{justify-content:center;text-align:center;margin-top:3.5rem}
+[hidden]{display:none!important}
+.mission{max-width:34em;margin:1.5rem auto 0;padding:1rem 1.3rem;background:var(--surface);border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06);color:var(--ink);font-size:1rem;text-align:left}
+.mission b{color:var(--accent)}
+.botbtn{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:15;border:0;border-radius:980px;background:var(--accent);color:var(--on-accent);font:600 1rem var(--sans);padding:.8rem 1.2rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.bot{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:16;width:min(380px,calc(100vw - 2rem));height:min(520px,calc(100% - 6rem));display:flex;flex-direction:column;background:var(--surface);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden}
+.bothead{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;border-bottom:1px solid var(--line)}
+.bothead button{border:0;background:none;color:var(--mute);font-size:1.1rem;cursor:pointer;min-width:36px;min-height:36px}
+.botlog{flex:1;overflow-y:auto;padding:.6rem 1rem}
+.msg{max-width:88%;padding:.55rem .85rem;border-radius:16px;margin:.35rem 0;white-space:pre-wrap;font-size:.96rem}
+.msg.bot{background:var(--chip);border-bottom-left-radius:5px}
+.msg.me{background:var(--accent);color:var(--on-accent);margin-left:auto;border-bottom-right-radius:5px}
+.botq{display:flex;gap:.4rem;flex-wrap:wrap;padding:0 1rem .5rem}
+.botq .chip{font-size:.85rem;min-height:34px;padding:.25rem .7rem}
+.botin{display:flex;gap:.5rem;padding:.7rem 1rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<nav class="nav"><b>Study Spots</b><span>Rutgers–Newark</span></nav>
+<main>
+  <div class="hero"><h1>Where should I study at Rutgers–Newark?</h1>
+  <p class="lead">Libraries, cafes, and quiet corners on and near campus. Pick what you need, rate the places you’ve tried, and add your own favorites.</p>
+  <p class="mission"><b>Our mission:</b> get every Rutgers–Newark student from “where do I study?” to “found it” in under 30 seconds, so more of your time goes to studying (and coffee).</p></div>
+  <div class="chips presets" role="group" aria-label="Quick picks"><button class="chip hot" type="button" data-p="quiet">Silent grind</button><button class="chip hot" type="button" data-p="coffee">Caffeine run</button><button class="chip hot" type="button" data-p="group">Group study</button><button class="chip hot" type="button" data-p="random">Surprise me</button></div>
+
+  <section class="panel" aria-label="Filters">
+    <div>
+      <label for="q">Search by name or building</label>
+      <input id="q" type="search" placeholder="Library, student center…">
+    </div>
+    <div>
+      <div class="lab" id="needs">I need</div>
+      <div class="chips" role="group" aria-labelledby="needs">
+        <button class="chip" type="button" data-f="outlets" aria-pressed="false">Outlets</button>
+        <button class="chip" type="button" data-f="late" aria-pressed="false">Open late</button>
+        <button class="chip" type="button" data-f="group" aria-pressed="false">Group-friendly</button>
+        <button class="chip" type="button" data-f="food" aria-pressed="false">Food allowed</button>
+        <button class="chip" type="button" id="favChip" aria-pressed="false">♥ Saved only</button>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="noise">Loudest I can handle: <span id="noiseLabel">Loud</span></label>
+        <input id="noise" type="range" min="1" max="5" value="5">
+      </div>
+      <div>
+        <label for="sort">Sort by</label>
+        <select id="sort"><option value="rating">Best rated</option><option value="quiet">Quietest first</option></select>
+      </div>
+    </div>
+  </section>
+
+  <div class="bar"><h2 id="count" aria-live="polite"></h2></div>
+  <div class="list" id="list"></div>
+
+  <details id="addBox">
+    <summary>Add a study spot</summary>
+    <div class="panel" style="margin-top:.6rem">
+      <div class="row">
+        <div><label for="aName">Spot name</label><input id="aName" type="text" maxlength="60" placeholder="Third-floor reading nook"></div>
+        <div><label for="aPlace">Building or area</label><input id="aPlace" type="text" maxlength="60" placeholder="Hill Hall"></div>
+      </div>
+      <div>
+        <label for="aNoise">How loud is it? <span id="aNoiseLabel">Quiet</span></label>
+        <input id="aNoise" type="range" min="1" max="5" value="2">
+      </div>
+      <div class="chips" role="group" aria-label="Features">
+        <button class="chip" type="button" data-a="outlets" aria-pressed="false">Outlets</button>
+        <button class="chip" type="button" data-a="late" aria-pressed="false">Open late</button>
+        <button class="chip" type="button" data-a="group" aria-pressed="false">Group-friendly</button>
+        <button class="chip" type="button" data-a="food" aria-pressed="false">Food allowed</button>
+      </div>
+      <div><label for="aNote">Tip for other students</label><textarea id="aNote" maxlength="160" placeholder="Best seats are by the window."></textarea></div>
+      <div><label for="aPhoto">Photo (optional)</label><input id="aPhoto" type="file" accept="image/*"><div class="hint">Photos stay in this browser only.</div></div>
+      <div><button class="btn" type="button" id="addBtn">Add spot</button> <span class="hint" id="addMsg"></span></div>
+    </div>
+  </details>
+
+  <button id="botBtn" class="botbtn" type="button" hidden>Ask Spot Bot</button>
+  <div id="bot" class="bot" role="dialog" aria-label="Spot Bot" hidden>
+    <div class="bothead"><b>Spot Bot</b><button type="button" id="botX" aria-label="Close chat">✕</button></div>
+    <div id="botLog" class="botlog" aria-live="polite"></div>
+    <div class="botq"><button class="chip" type="button" data-botq="Where’s the quietest spot?">Quietest spot?</button><button class="chip" type="button" data-botq="Where can I get coffee and study?">Coffee and study?</button><button class="chip" type="button" data-botq="Where should my group meet?">Group spot?</button></div>
+    <div class="botin"><input id="botIn" type="text" maxlength="300" placeholder="Ask about a spot…" aria-label="Your question"><button class="btn" type="button" id="botSend">Send</button></div>
+  </div>
+  <div id="toast" role="status"></div>
+  <div class="foot">
+    <span>The starter spots are real places at Rutgers–Newark. Noise levels are estimates, and a feature is only listed when it’s confirmed, so some spots are hidden when you turn that filter on. Check the Libraries site for current hours. Ratings, favorites, crowd tips, reports, and spots you add stay in this browser and are not shared with other visitors. Directions open Google Maps; web fonts load from Google Fonts.</span>
+    <button class="btn alt" type="button" id="reset">Clear my ratings and spots</button>
+  </div>
+</main>
+
+<script>
+const LEVELS=["","Silent","Quiet","Murmur","Busy","Loud"];
+const BASE=[
+ {id:"r1",name:"Dana Library",place:"185 University Ave",noise:2,outlets:null,late:null,group:null,food:true,rating:0,votes:0,note:"The main campus library. Food and drink are allowed, except in the Institute of Jazz Studies, the archives, and computer labs (no food there)."},
+ {id:"r2",name:"Dana Library study rooms",place:"185 University Ave",noise:2,outlets:null,late:null,group:true,food:null,rating:0,votes:0,note:"Rooms you can book online through the Rutgers Libraries site. Read the study room policies before you reserve."},
+ {id:"r3",name:"Robeson Food Court",place:"Paul Robeson Campus Center, 350 Dr. Martin Luther King Jr. Blvd",noise:4,outlets:null,late:null,group:true,food:true,rating:0,votes:0,note:"The main campus dining area. Expect crowds around lunch."},
+ {id:"r4",name:"Starbucks, Robeson Campus Center",place:"Paul Robeson Campus Center",noise:3,outlets:null,late:null,group:null,food:true,rating:0,votes:0,note:"Coffee and grab-and-go food. Hours change, so check before you go."},
+ {id:"r5",name:"Starbucks, Business School",place:"Rutgers Business School, 1 Washington Park",noise:3,outlets:null,late:null,group:null,food:true,rating:0,votes:0,note:"The second campus Starbucks, inside the business school."},
+ {id:"r6",name:"Chen’s RU-N Bistro",place:"Rutgers Business School, 1 Washington Park",noise:3,outlets:null,late:null,group:null,food:true,rating:0,votes:0,note:"Dining spot in the business school. Accepts Raider Dollars."},
+ {id:"r7",name:"Stonsby Commons",place:"91 Bleeker Street, beside Woodward Hall",noise:3,outlets:null,late:null,group:true,food:true,rating:0,votes:0,note:"Campus dining hall beside Woodward Hall."},
+ {id:"r8",name:"Law & Justice Café",place:"Center for Law and Justice, 123 Washington St",noise:2,outlets:null,late:null,group:null,food:true,rating:0,votes:0,note:"Located on the lower level of the Center for Law & Justice. Entry requires an RU ID during building hours; check access before visiting. Raider Dollars are not accepted."},
+ {id:"r9",name:"Newark Public Library",place:"Near campus, downtown Newark",noise:2,outlets:null,late:null,group:null,food:null,rating:0,votes:0,note:"A public library close to campus, and a quiet backup when Dana is full."},
+ {id:"r10",name:"Black Swan Espresso",place:"93 Halsey St",noise:3,outlets:null,late:null,group:null,food:true,rating:0,votes:0,note:"A work-friendly cafe with natural light, books, and games, according to local guides. Hours vary."},
+ {id:"r11",name:"Sweetwaters Coffee & Tea",place:"52 Halsey St (Hahne Building)",noise:3,outlets:null,late:null,group:null,food:true,rating:0,votes:0,note:"Coffee, tea, pastries, and sandwiches right next to campus. Accepts Raider Dollars."},
+ {id:"r12",name:"Elan Café",place:"87 Halsey St",noise:3,outlets:null,late:null,group:null,food:true,rating:0,votes:0,note:"A cafe on Halsey Street, a short walk from the main quad."},
+ {id:"r13",name:"Washington Park",place:"Next to the Business School",noise:3,outlets:false,late:false,group:true,food:true,rating:0,votes:0,note:"The city’s oldest commons, beside the Business School. Good for a break or reading outside when the weather is nice."},
+ {id:"r14",name:"Military Park",place:"Downtown Newark, near Broad St",noise:3,outlets:false,late:false,group:true,food:true,rating:0,votes:0,note:"A downtown park a short walk from campus. Good for fresh air between classes."},
+ {id:"r15",name:"Branch Brook Park",place:"North Newark",noise:2,outlets:false,late:false,group:true,food:true,rating:0,votes:0,note:"A large county park, farther from campus. Known for its cherry blossoms in spring."}
+];
+const KEY="studySpotFinder.v1";
+let mine={spots:[],ratings:{},crowd:{},favs:{},reports:{}};
+try{const s=localStorage.getItem(KEY);if(s)mine=Object.assign(mine,JSON.parse(s));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(mine));}catch(e){}}
+const f={outlets:false,late:false,group:false,food:false};
+const a={outlets:false,late:false,group:false,food:false};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const score=s=>{const r=mine.ratings[s.id];return r?(s.rating*s.votes+r)/(s.votes+1):s.rating;};
+const votes=s=>s.votes+(mine.ratings[s.id]?1:0);
+
+function render(){
+  const q=$("q").value.trim().toLowerCase(), max=+$("noise").value, sort=$("sort").value;
+  let spots=BASE.concat(mine.spots).filter(s=>
+    s.noise<=max && Object.keys(f).every(k=>!f[k]||s[k]) &&
+    (!favOnly||mine.favs[s.id]) && (!q||(s.name+" "+s.place).toLowerCase().includes(q)));
+  spots.sort((x,y)=>sort==="quiet"?x.noise-y.noise||score(y)-score(x):score(y)-score(x));
+  $("count").textContent=spots.length+(spots.length===1?" spot fits":" spots fit");
+  if(!spots.length){$("list").innerHTML='<div class="empty">No spots match. Raise the noise limit, turn off a filter, or add a spot below.</div>';return;}
+  $("list").innerHTML=spots.map(s=>{
+    const my=mine.ratings[s.id]||0;
+    const bars=[1,2,3,4,5].map(i=>'<i class="'+(i<=s.noise?"on":"")+'"></i>').join("");
+    const tags=[s.outlets&&"Outlets",s.late&&"Open late",s.group&&"Group-friendly",s.food&&"Food allowed"].filter(Boolean).map(t=>'<span class="tag">'+t+'</span>').join("");
+    const stars=[1,2,3,4,5].map(i=>'<button type="button" class="'+(i<=my?"on":"")+'" data-id="'+s.id+'" data-r="'+i+'" aria-label="Rate '+i+' out of 5">★</button>').join("");
+    return '<article class="card"><div class="pic">'+(s.photo?'<img alt="" src="'+s.photo+'">':art(s))+'</div><div class="meter n'+s.noise+'" role="img" aria-label="Noise level: '+LEVELS[s.noise]+'">'+bars+'</div>'+
+      '<div><h3>'+esc(s.name)+'</h3><div class="place">'+esc(s.place)+' · '+LEVELS[s.noise]+'</div></div>'+
+      '<div><div class="tags">'+tags+'</div>'+(s.note?'<p class="note">'+esc(s.note)+'</p>':"")+'</div>'+
+      '<div class="rate">'+(votes(s)?'<span class="score">'+score(s).toFixed(1)+' ★</span><span class="hint">('+votes(s)+(votes(s)===1?' rating)':' ratings)')+'</span>':'<span class="hint">Not rated yet. Be the first.</span>')+'<span class="stars" aria-label="Your rating">'+stars+'</span></div>'+extras(s)+'</article>';
+  }).join("");
+}
+
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{const k=b.dataset.f;f[k]=!f[k];b.setAttribute("aria-pressed",f[k]);render();});
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const k=b.dataset.a;a[k]=!a[k];b.setAttribute("aria-pressed",a[k]);});
+$("q").oninput=render; $("sort").onchange=render;
+$("noise").oninput=()=>{$("noiseLabel").textContent=LEVELS[+$("noise").value];render();};
+$("aNoise").oninput=()=>{$("aNoiseLabel").textContent=LEVELS[+$("aNoise").value];};
+$("list").onclick=e=>{const b=e.target.closest("button[data-r]");if(!b)return;
+  const id=b.dataset.id,r=+b.dataset.r;
+  if(mine.ratings[id]===r)delete mine.ratings[id];else mine.ratings[id]=r;
+  save();render();};
+$("addBtn").onclick=()=>{
+  const name=$("aName").value.trim(),place=$("aPlace").value.trim();
+  if(!name||!place){$("addMsg").textContent="Enter a spot name and a building or area.";return;}
+  mine.spots.push({id:"u"+Date.now(),name,place,noise:+$("aNoise").value,outlets:a.outlets,late:a.late,group:a.group,food:a.food,rating:0,votes:0,note:$("aNote").value.trim(),photo:aPhoto});aPhoto="";$("aPhoto").value="";
+  save();
+  ["aName","aPlace","aNote"].forEach(i=>$(i).value="");
+  document.querySelectorAll("[data-a]").forEach(b=>{a[b.dataset.a]=false;b.setAttribute("aria-pressed","false");});
+  $("addMsg").textContent="Added. It now shows in the list above.";
+  render();};
+$("reset").onclick=()=>{mine={spots:[],ratings:{},crowd:{},favs:{},reports:{}};save();render();};
+const REPORT_EMAIL="";
+let favOnly=false;
+const all=()=>BASE.concat(mine.spots);
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200);}
+async function share(s){
+  const text=s.name+" ("+s.place+") on the Rutgers–Newark Study Spot Finder";
+  try{if(navigator.share){await navigator.share({title:s.name,text,url:location.href});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+  try{await navigator.clipboard.writeText(text+" "+location.href);toast("Copied to clipboard");}
+  catch(e){toast("Couldn’t copy. Copy the page link from your browser instead.");}
+}
+function extras(s){
+  const c=mine.crowd[s.id]||{},fav=!!mine.favs[s.id],rep=mine.reports[s.id];
+  const sel=(k,l)=>'<label>'+l+' <select data-c="'+k+'" data-id="'+s.id+'">'+["","Quiet","Okay","Busy"].map(v=>'<option value="'+v+'"'+(c[k]===v?" selected":"")+'>'+(v||"Not sure")+'</option>').join("")+'</select></label>';
+  const line=[["m","Morning"],["a","Afternoon"],["e","Evening"]].filter(x=>c[x[0]]).map(x=>x[1]+": "+c[x[0]]).join(", ");
+  const url="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.name+", "+s.place+", Newark, NJ");
+  return '<div class="acts"><a class="btn alt" href="'+url+'" target="_blank" rel="noopener">Directions</a>'+
+    '<button type="button" class="btn alt" data-share="'+s.id+'">Share</button>'+
+    '<button type="button" class="btn alt" data-fav="'+s.id+'" aria-pressed="'+fav+'">'+(fav?"♥ Saved":"♡ Save")+'</button></div>'+
+    (line?'<div class="hint" style="grid-column:1/-1">Your crowd tips: '+line+'</div>':"")+
+    '<details class="more"><summary>Add crowd tips</summary><div class="crow">'+sel("m","Morning")+sel("a","Afternoon")+sel("e","Evening")+'</div></details>'+
+    '<details class="more"><summary>Report a problem</summary><div class="crow"><select data-rep="'+s.id+'">'+["Closed","Outlets not working","Noisier than listed","Wrong info","Other"].map(v=>'<option>'+v+'</option>').join("")+'</select><button type="button" class="btn alt" data-send="'+s.id+'">Save report on this device</button></div>'+(rep?'<div class="hint">You reported: '+esc(rep)+'</div>':"")+'</details>';
+}
+$("list").addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.fav){const id=t.dataset.fav;if(mine.favs[id])delete mine.favs[id];else mine.favs[id]=true;save();render();}
+  else if(t.dataset.share){share(all().find(x=>x.id===t.dataset.share));}
+  else if(t.dataset.send){const id=t.dataset.send,v=document.querySelector('select[data-rep="'+id+'"]').value,sp=all().find(x=>x.id===id);
+    mine.reports[id]=v;save();
+    if(REPORT_EMAIL)location.href="mailto:"+REPORT_EMAIL+"?subject="+encodeURIComponent("Study spot report: "+sp.name)+"&body="+encodeURIComponent(v);
+    toast("Report saved on this device");render();}
+});
+$("list").addEventListener("change",e=>{const t=e.target;if(!t.dataset.c)return;
+  const c=mine.crowd[t.dataset.id]=mine.crowd[t.dataset.id]||{};c[t.dataset.c]=t.value;save();toast("Crowd tip saved");});
+$("favChip").onclick=()=>{favOnly=!favOnly;$("favChip").setAttribute("aria-pressed",favOnly);render();};
+let botSample=null,hist=[],busy=false;
+function localReply(q){
+  const t=q.toLowerCase(),has=r=>r.test(t);
+  if(has(/\bhours?\b|open now|\bclose|\bwhen\b/))return "I don\u2019t have hours for these spots. Check the Rutgers Libraries site for library hours, or call the place before you go.";
+  let list=all().slice(),why=[];
+  if(has(/quiet|silen|focus|exam|cram/)){list=list.filter(s=>s.noise<=2);why.push("it\u2019s one of the quieter spots");}
+  else if(has(/noise|buzz|lively|background/)){list=list.filter(s=>s.noise>=3);why.push("it has some background buzz");}
+  if(has(/coffee|caf|food|eat|snack|hungry|lunch/)){list=list.filter(s=>s.food);why.push("food or drinks are allowed");}
+  if(has(/group|project|team|friends/)){list=list.filter(s=>s.group);why.push("it works for groups");}
+  if(has(/outlet|plug|charge/)){list=list.filter(s=>s.outlets);why.push("it has outlets");}
+  if(has(/late|night|midnight/)){list=list.filter(s=>s.late);why.push("it\u2019s open late");}
+  if(has(/park|outside|outdoor|fresh air/)){list=list.filter(s=>/park$/i.test(s.name));why.push("it\u2019s outdoors");}
+  if(!why.length)return "Try asking for what you need, like \u201cquiet spot with coffee,\u201d \u201ca place for a group project,\u201d or \u201csomewhere with outlets.\u201d";
+  if(!list.length)return "I couldn\u2019t find a confirmed match for that. Details like outlets and late hours aren\u2019t confirmed for most spots yet, so try dropping one need.";
+  list.sort((a,b)=>score(b)-score(a)||a.noise-b.noise);
+  return "Here\u2019s what fits: "+list.slice(0,3).map(s=>s.name+" ("+s.place+")").join("; ")+". Why: "+why.join(", ")+". Noise levels are estimates, so check the spot in person.";
+}
+botSample=async()=>({text:localReply(hist[hist.length-1].content)});
+$("botBtn").hidden=false;
+function addMsg(role,text){const d=document.createElement("div");d.className="msg "+role;d.textContent=text;$("botLog").appendChild(d);$("botLog").scrollTop=1e9;return d;}
+function ctx(){return all().map(s=>"- "+s.name+" ("+s.place+"); noise "+s.noise+"/5, "+LEVELS[s.noise]+" (estimate); "+["outlets","late","group","food"].map(k=>k+": "+(s[k]===true?"yes":s[k]===false?"no":"unknown")).join(", ")+(s.note?"; "+s.note:"")).join("\n");}
+async function ask(q){
+  q=q.trim();if(busy||!q)return;busy=true;$("botIn").value="";addMsg("me",q);hist.push({role:"user",content:q});
+  const out=addMsg("bot","Thinking…");
+  const sys="You are Spot Bot, a friendly helper on a study spot finder for Rutgers University–Newark students. Answer in 1 to 4 short sentences. Use only the spots listed below, and say plainly when something is unknown or unconfirmed. Noise levels are estimates, and hours are not listed, so send people to the official Rutgers Libraries site for hours. Never invent hours, prices, or ratings. If a question is unrelated to studying, these spots, or this site, politely steer back.\n\nSPOTS:\n"+ctx();
+  const h=hist.slice(-5).map(m=>({role:m.role,content:m.content}));
+  h[0].content=sys+"\n\nStudent: "+h[0].content;
+  try{
+    const r=await botSample(h,{cache:false,modelTier:"quick",onText:({text})=>{out.textContent=text;$("botLog").scrollTop=1e9;}});
+    out.textContent=r.text;hist.push({role:"assistant",content:r.text});
+  }catch(err){
+    hist.pop();
+    out.textContent=err&&err.code==="not_granted"?"Spot Bot needs your permission to answer. Reload the page and allow it.":err&&err.code==="rate_limited"?"That’s a lot of questions at once. Try again in a minute.":"Something went wrong. Try asking again.";
+  }
+  busy=false;
+}
+$("botBtn").onclick=()=>{$("botBtn").hidden=true;$("bot").hidden=false;
+  if(!$("botLog").children.length)addMsg("bot","Hi, I’m Spot Bot, a simple helper that matches your words to the spots on this page. Try “quiet spot with coffee” or “group project with outlets.”");
+  $("botIn").focus();};
+$("botX").onclick=()=>{$("bot").hidden=true;$("botBtn").hidden=false;};
+$("botSend").onclick=()=>ask($("botIn").value);
+$("botIn").onkeydown=e=>{if(e.key==="Enter")ask($("botIn").value);};
+document.querySelectorAll("[data-botq]").forEach(b=>b.onclick=()=>ask(b.dataset.botq));
+let aPhoto="";
+$("aPhoto").onchange=e=>{const file=e.target.files[0];aPhoto="";if(!file)return;
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{const sc=Math.min(1,480/img.width),c=document.createElement("canvas");c.width=img.width*sc;c.height=img.height*sc;
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);aPhoto=c.toDataURL("image/jpeg",.6);URL.revokeObjectURL(url);};
+  img.src=url;};
+function art(s){
+  const n=(s.name+" "+s.place).toLowerCase();let h=0;for(const ch of s.name)h=(h*31+ch.charCodeAt(0))|0;
+  const cols=["#ff5d73","#ffd166","#06d6a0","#4cc9f0","#b388ff","#ff9f1c"];let g="";
+  if(/park$/.test(s.name.toLowerCase())){
+    g='<rect width="300" height="110" fill="#8ecae6"/><circle cx="240" cy="26" r="18" fill="#ffd166"/><rect y="78" width="300" height="32" fill="#52b788"/><rect x="67" y="56" width="6" height="28" fill="#6d4c41"/><circle cx="70" cy="48" r="24" fill="#2d6a4f"/><rect x="147" y="50" width="6" height="34" fill="#6d4c41"/><circle cx="150" cy="40" r="28" fill="#40916c"/><rect x="207" y="60" width="6" height="24" fill="#6d4c41"/><circle cx="210" cy="54" r="20" fill="#2d6a4f"/>';
+  }else if(/library|study room/.test(n)){
+    g='<rect width="300" height="110" fill="#26335c"/>';let x=14;
+    for(let i=0;x<286;i++){const w=14+((h>>i)&7)*3,ht=40+((h>>(i+2))&15)*2.5;g+='<rect x="'+x+'" y="'+(92-ht)+'" width="'+w+'" height="'+ht+'" rx="2" fill="'+cols[(i+(h&3))%6]+'"/>';x+=w+4;}
+    g+='<rect y="92" width="300" height="18" fill="#141c36"/>';
+  }else if(/starbucks|caf[eé]|coffee|espresso/.test(n)){
+    g='<rect width="300" height="110" fill="#ffb4a2"/><circle cx="235" cy="30" r="60" fill="#ffcdb2"/><rect x="108" y="46" width="76" height="52" rx="12" fill="#fff"/><path d="M184 56h12a14 14 0 0 1 0 28h-12" fill="none" stroke="#fff" stroke-width="8"/><rect x="108" y="62" width="76" height="12" fill="#cc0033"/><rect x="100" y="98" width="100" height="6" rx="3" fill="#6d4c41"/><path d="M130 36c-8-8 8-14 0-22M150 36c-8-8 8-14 0-22M170 36c-8-8 8-14 0-22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>';
+  }else{
+    g='<rect width="300" height="110" fill="#2ec4b6"/><circle cx="150" cy="58" r="44" fill="#fff"/><circle cx="150" cy="58" r="30" fill="#ffe8d6"/><circle cx="140" cy="52" r="9" fill="#ff5d73"/><circle cx="160" cy="64" r="8" fill="#ffd166"/><rect x="62" y="22" width="6" height="76" rx="3" fill="#fff"/><rect x="232" y="22" width="6" height="76" rx="3" fill="#fff"/>';
+  }
+  return '<svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+g+'</svg>';
+}
+function setF(k,v){f[k]=v;document.querySelector('[data-f="'+k+'"]').setAttribute("aria-pressed",v);}
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{
+  const p=b.dataset.p;
+  if(p==="random"){const cards=[...document.querySelectorAll(".card")];if(!cards.length)return;
+    cards.forEach(c=>c.classList.remove("pick"));const c=cards[Math.random()*cards.length|0];
+    c.classList.add("pick");c.scrollIntoView({behavior:"smooth",block:"center"});return;}
+  ["outlets","late","group","food"].forEach(k=>setF(k,false));favOnly=false;$("favChip").setAttribute("aria-pressed","false");$("q").value="";
+  $("noise").value=p==="quiet"?2:5;$("noiseLabel").textContent=LEVELS[+$("noise").value];
+  if(p==="coffee")setF("food",true);if(p==="group")setF("group",true);
+  $("sort").value=p==="quiet"?"quiet":"rating";render();});
+render();
+</script>
+</body>
+</html>
